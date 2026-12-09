@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+relatorio*.md
+relatorio*.html
+resultado*.json

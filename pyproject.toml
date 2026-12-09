@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-lock"
+version = "0.1.0"
+description = "Auditor estático de segurança para servidores MCP e agentes de IA (tool poisoning, segredos, supply chain, permissões)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Jorge Henrique Moreira e Silva" }]
+keywords = ["mcp", "ai-agents", "security", "appsec", "tool-poisoning", "audit"]
+
+[project.scripts]
+agent-lock = "agent_lock.cli:main"
+
+[tool.setuptools]
+packages = ["agent_lock"]

