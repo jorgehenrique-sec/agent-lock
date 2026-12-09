@@ -1,0 +1,32 @@
+name: Extrair agent-lock
+"on": workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair arquivos do zip para a raiz
+        run: |
+          set -e
+          mkdir -p /tmp/agent-lock-extract
+          unzip -o agent-lock.zip -d /tmp/agent-lock-extract
+          rm -rf /tmp/agent-lock-extract/__MACOSX
+          find /tmp/agent-lock-extract -name .DS_Store -delete
+          src=/tmp/agent-lock-extract
+          entries=$(find /tmp/agent-lock-extract -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$entries" -eq 1 ]; then
+            only=$(find /tmp/agent-lock-extract -mindepth 1 -maxdepth 1)
+            if [ -d "$only" ]; then src="$only"; fi
+          fi
+          rm -rf "$src/.git"
+          cp -a "$src"/. ./
+          rm -f agent-lock.zip
+          rm -f .github/workflows/extrair-agent-lock.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "feat: arquivos do agent-lock extraídos do zip inicial"
+          git push
